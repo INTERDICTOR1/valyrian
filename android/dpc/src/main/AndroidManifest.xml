@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AD01: binder Device Policy Controller (DPC) manifest.
+     Declares the DeviceAdminReceiver (becomes Device Owner via AD03) and the
+     VpnService DNS sinkhole (AD02). ARTIFACT ONLY: built/installed via the
+     handed-off device gates (gradle + adb + dpm set-device-owner). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.binder.dpc">
+
+    <uses-permission android:name="android.permission.BIND_DEVICE_ADMIN" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:label="Binder"
+        android:allowBackup="false">
+
+        <!-- Device Owner admin receiver -->
+        <receiver
+            android:name=".BinderAdminReceiver"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Local DNS-sinkhole VPN (AD02), bound always-on with lockdown -->
+        <service
+            android:name=".SinkholeVpnService"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <!-- Re-arm the VPN after reboot -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- AD03: provisioning command channel (driven over adb by provision.sh) -->
+        <receiver
+            android:name=".ProvisionReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.binder.dpc.APPLY_EARLY" />
+                <action android:name="com.binder.dpc.APPLY_DEBUG_LOCKDOWN" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

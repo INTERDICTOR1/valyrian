@@ -1,0 +1,9 @@
+# Example curated domains (social / news / common distractions).
+# Edit this file and config/additions.txt, then: python tools/build_blocklist.py build
+twitter.com
+x.com
+facebook.com
+instagram.com
+reddit.com
+tiktok.com
+news.ycombinator.com

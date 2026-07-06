@@ -1,0 +1,40 @@
+# doh_endpoints.txt — known public DNS / DoH / DoT endpoints to BLOCK.
+# Used by W02 (WFP) to drop these IPs on 443/853 and by W05/W03 to sinkhole the
+# hostnames. Blocking these stops a browser or app from quietly switching to an
+# encrypted resolver to bypass the hosts/URLBlocklist layers.
+#
+# Format: one entry per line, either
+#   ip   <addr>            # raw IP literal (WFP filters on this)
+#   host <hostname>        # DoH hostname (hosts/URLBlocklist sinkhole this)
+# Comments with '#', blanks ignored.
+
+# Cloudflare
+ip   1.1.1.1
+ip   1.0.0.1
+host cloudflare-dns.com
+host one.one.one.one
+
+# Google
+ip   8.8.8.8
+ip   8.8.4.4
+host dns.google
+
+# Quad9
+ip   9.9.9.9
+ip   149.112.112.112
+host dns.quad9.net
+
+# OpenDNS / Cisco
+ip   208.67.222.222
+ip   208.67.220.220
+host doh.opendns.com
+
+# AdGuard
+ip   94.140.14.14
+ip   94.140.15.15
+host dns.adguard-dns.com
+
+# NextDNS (anycast)
+ip   45.90.28.0
+ip   45.90.30.0
+host dns.nextdns.io

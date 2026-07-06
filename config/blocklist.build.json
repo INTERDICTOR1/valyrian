@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "source": "local_example",
+  "final_sha256": "8810f69069321cb8fae79e12b0f4c4e8b5b876c608f1f6d2544ce6ffb62ad9ac",
+  "enforced_sha256": "8810f69069321cb8fae79e12b0f4c4e8b5b876c608f1f6d2544ce6ffb62ad9ac",
+  "built_at_utc": "2026-06-26T00:00:00Z",
+  "upstream_count": 0,
+  "allowlist_subtracted": 0,
+  "additions_added": 1,
+  "curated_folded_in": 7,
+  "suffix_deduped": 0,
+  "final_count": 8,
+  "enforced_count": 8,
+  "enforced_curated_count": 7,
+  "enforced_additions_count": 1,
+  "enforced_allowlist_subtracted": 0,
+  "enforced_suffix_deduped": 0
+}

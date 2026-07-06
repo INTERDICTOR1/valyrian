@@ -1,0 +1,10 @@
+# blocked_apps_wfp.txt — executables whose OUTBOUND network access WFP blocks
+# entirely (W02 "block by app id"). Use this for known bypass tools: third-party
+# VPNs, proxies, Tor, alternate browsers you did NOT approve, etc.
+# One Windows path per line ('#' comments, blanks ignored). These are matched by
+# WFP app-id (the kernel-normalized device path is computed at apply time).
+
+# Examples (uncomment / edit to taste):
+# %ProgramFiles%\Tor Browser\Browser\firefox.exe
+# %LOCALAPPDATA%\Programs\opera\opera.exe
+# C:\Program Files\NordVPN\NordVPN.exe

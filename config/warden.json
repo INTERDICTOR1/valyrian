@@ -1,0 +1,23 @@
+{
+  "mode": "observe",
+  "heal_interval_seconds": 15,
+  "data_dir": "C:\\ProgramData\\binder",
+  "spec_path": "C:\\ProgramData\\binder\\wfp_spec.txt",
+  "browser_policy_reg": "C:\\ProgramData\\binder\\browser_policy.reg",
+  "firefox_policy_reg": "C:\\ProgramData\\binder\\firefox_policy.reg",
+  "firefox_policies_json": "C:\\ProgramData\\binder\\firefox_policies.json",
+  "applocker_xml": "C:\\ProgramData\\binder\\applocker.xml",
+  "hosts_block": "C:\\ProgramData\\binder\\hosts.binder",
+  "log_path": "C:\\ProgramData\\binder\\warden.log",
+  "seal_marker": "C:\\ProgramData\\binder\\SEALED",
+  "python_exe": "C:\\ProgramData\\binder\\python\\python.exe",
+  "warden_w07_script": "C:\\ProgramData\\binder\\scripts\\warden_w07_tick.py",
+  "configure_dns_script": "C:\\ProgramData\\binder\\scripts\\configure_dns.ps1",
+  "wfp_exe": "C:\\ProgramData\\binder\\binder_wfp.exe",
+  "captive_bootstrap_enabled": true,
+  "captive_poll_seconds": 3,
+  "captive_hard_cap_seconds": 300,
+  "captive_debounce_seconds": 6,
+  "captive_rate_limit_per_24h": 6,
+  "captive_cooldown_minutes": 10
+}

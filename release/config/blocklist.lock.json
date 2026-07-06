@@ -1,0 +1,6 @@
+{
+  "schema": 2,
+  "source": "local_example",
+  "description": "Shipped example blocklist only. Edit config/blocklist_curated_example.txt and config/additions.txt, then run: python tools/build_blocklist.py build",
+  "pinned_at_utc": "2026-06-26T00:00:00Z"
+}

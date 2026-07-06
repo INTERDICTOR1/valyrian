@@ -1,0 +1,8 @@
+unit=AD01 title="DPC app (DeviceAdminReceiver; restriction set incl DISALLOW_CONFIG_PRIVATE_DNS; setUninstallBlocked; setApplicationHidden others; FRP policy; always-on VPN binding lockdown=true)"
+2026-06-12T01:06:00Z action=start agent=opus-4.8 env="no java/gradle/adb"
+2026-06-12T01:06:01Z impl manifest=android/dpc/src/main/AndroidManifest.xml admin=device_admin.xml receiver=BinderAdminReceiver.kt policy=PolicyManager.kt
+2026-06-12T01:06:02Z design earlyRestrictions set (CONFIG_PRIVATE_DNS, CONFIG_VPN, UNKNOWN_SOURCES, ADD_USER, SAFE_BOOT, FACTORY_RESET); setUninstallBlocked; setApplicationHidden(other browsers); FRP policy shell; setAlwaysOnVpnPackage(lockdown=true)
+2026-06-12T01:06:03Z design DISALLOW_DEBUGGING_FEATURES intentionally NOT in early set (applied LAST by AD03)
+2026-06-12T01:06:04Z gate_offline cmd="python accept/acceptance.py (A-dpc-restrictions-present)" result=PASS checks="PolicyManager.kt contains CONFIG_PRIVATE_DNS, setUninstallBlocked, setAlwaysOnVpnPackage, setApplicationHidden"
+2026-06-12T01:06:05Z status=done reason="Kotlin source complete; building APK needs Android SDK/Gradle; becoming Device Owner needs a factory-reset device"
+2026-06-12T01:06:06Z gate_live HANDOFF see ledger awaiting-human (gradle assembleRelease; H01-H03 dpm set-device-owner)

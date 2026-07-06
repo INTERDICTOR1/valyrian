@@ -1,0 +1,8 @@
+unit=W01 title="warden service scaffold (LocalSystem, auto-start, restart-on-failure, dry-run until seal)"
+2026-06-12T01:04:00Z action=start agent=opus-4.8
+2026-06-12T01:04:01Z impl logic=windows/warden/warden_config.py (seal-gating contract) cpp=windows/warden/warden.cpp
+2026-06-12T01:04:02Z impl config=config/warden.json install=windows/warden/install_warden.ps1 undo=undo/W01.ps1
+2026-06-12T01:04:03Z design effective_mode=enforce iff mode==enforce AND SEALED marker exists; else observe (dry-run). Safe-default cannot enforce by accident.
+2026-06-12T01:04:04Z gate_offline cmd="python windows/warden/test_warden_config.py" result=PASS checks="shipped config valid+observe; PRE-SEAL always dry-run even if mode=enforce; post-seal enforces only when opted-in; marker detection; invalid configs rejected"
+2026-06-12T01:04:05Z status=done reason="seal-gating logic verified in scratch; the SCM service needs MSVC compile + install (LocalSystem) to run"
+2026-06-12T01:04:06Z gate_live HANDOFF see ledger awaiting-human (compile + install_warden.ps1 + sc query + warden.log shows OBSERVE)

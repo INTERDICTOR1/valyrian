@@ -1,0 +1,43 @@
+{
+  "build_id": "binder-2026-06-12",
+  "schema": 1,
+  "ledger": "orchestration/state.json",
+  "log_dir": "logs/",
+  "seal_unit": "H90",
+  "notes": "Phase A = no catastrophic-failure components. Phase B (hold:true) gates the wipe/reinstall path itself via time-locked BitLocker key / UEFI password and carries real brick / data-loss risk. NEVER start a hold:true unit; halt and surface to the human.",
+  "acceptance_suite": ["ACC_W", "ACC_A"],
+  "units": [
+    {"id": "TL01", "title": "time-lock library + verification gate", "type": "agent", "phase": "A", "target": "cross", "depends_on": []},
+    {"id": "TL02", "title": "calibrate t on the override machine (sq/s -> t for target hours)", "type": "human", "phase": "A", "target": "windows", "depends_on": ["TL01"]},
+
+    {"id": "W01", "title": "warden service scaffold (LocalSystem, auto-start, restart-on-failure, dry-run until seal)", "type": "agent", "phase": "A", "target": "windows", "depends_on": []},
+    {"id": "W02", "title": "user-mode WFP filter module (PERSISTENT + BOOT_TIME; block 53/853/foreign-DoH IPs + by app id)", "type": "agent", "phase": "A", "target": "windows", "depends_on": []},
+    {"id": "W03", "title": "HKLM policy generator (URLBlocklist, DoH=secure, BuiltInDnsClientEnabled=0, Incognito off; Chrome+Edge)", "type": "agent", "phase": "A", "target": "windows", "depends_on": []},
+    {"id": "W04", "title": "AppLocker policy (allow approved browser + system; deny exec from Downloads/%TEMP%/%LOCALAPPDATA%)", "type": "agent", "phase": "A", "target": "windows", "depends_on": []},
+    {"id": "W05", "title": "hosts sinkhole generator + ACL/read-only (weak extra layer)", "type": "agent", "phase": "A", "target": "windows", "depends_on": []},
+    {"id": "W06", "title": "heal loop + watchdog pairing (timer + WFP change-event re-apply of W02/W03; two mutually-respawning SYSTEM procs)", "type": "agent", "phase": "A", "target": "windows", "depends_on": ["W01", "W02", "W03"]},
+    {"id": "W07", "title": "DNS portability: Families DoH on 443 + browser app_id WFP blocks + warden captive bootstrap (spec in docs/units/W07-dns-portability.md)", "type": "agent", "phase": "A", "target": "windows", "depends_on": ["W02", "W06"]},
+
+    {"id": "AD01", "title": "DPC app (DeviceAdminReceiver; restriction set incl DISALLOW_CONFIG_PRIVATE_DNS; setUninstallBlocked; setApplicationHidden others; FRP policy; always-on VPN binding lockdown=true)", "type": "agent", "phase": "A", "target": "android", "depends_on": []},
+    {"id": "AD02", "title": "local VpnService DNS sinkhole (blocked -> NXDOMAIN/0.0.0.0, pass-through otherwise; covers all apps)", "type": "agent", "phase": "A", "target": "android", "depends_on": ["AD01"]},
+    {"id": "AD03", "title": "provisioning + policy-apply script (dpm set-device-owner; DISALLOW_DEBUGGING_FEATURES scheduled LAST)", "type": "agent", "phase": "A", "target": "android", "depends_on": ["AD02"]},
+
+    {"id": "X01", "title": "acceptance-suite harness (one test per Phase-2 vector, emits pass/fail+hash to ledger)", "type": "agent", "phase": "A", "target": "cross", "depends_on": ["W06", "W07", "AD03"]},
+
+    {"id": "H01", "title": "HUMAN: factory reset the phone -> OOBE", "type": "human", "phase": "A", "target": "android", "depends_on": ["AD03"]},
+    {"id": "H02", "title": "HUMAN: OOBE skip ALL accounts; enable Developer Options + USB debugging", "type": "human", "phase": "A", "target": "android", "depends_on": ["H01"]},
+    {"id": "H03", "title": "HUMAN: adb install APK + `dpm set-device-owner <pkg>/<receiver>`", "type": "human", "phase": "A", "target": "android", "depends_on": ["H02"]},
+    {"id": "H04", "title": "HUMAN: trigger policy-apply (restrictions, lockdown VPN, FRP, URLBlocklist, hide browsers)", "type": "human", "phase": "A", "target": "android", "depends_on": ["H03"]},
+    {"id": "H05", "title": "HUMAN (LAST on Android): apply DISALLOW_DEBUGGING_FEATURES; closes the ADB channel", "type": "human", "phase": "A", "target": "android", "depends_on": ["H04"]},
+
+    {"id": "H10", "title": "HUMAN: create Standard daily acct + Administrator acct; admin pw via TL setup (generated, never displayed, only in vault)", "type": "human", "phase": "A", "target": "windows", "depends_on": ["TL01", "TL02", "W06"]},
+    {"id": "H11", "title": "HUMAN (as admin): install+start warden; import HKLM policy; apply AppLocker; add WFP persistent+boot-time filters", "type": "human", "phase": "A", "target": "windows", "depends_on": ["H10"]},
+    {"id": "H12", "title": "HUMAN: enable BitLocker; recovery key -> SEALED OFFLINE copy only (NOT time-locked in Phase A); confirm daily acct is Standard", "type": "human", "phase": "A", "target": "windows", "depends_on": ["H11"]},
+
+    {"id": "H90", "title": "HUMAN SEAL (one-way door): warden -> enforce; build rollback disabled; system now enforcing", "type": "human", "phase": "A", "target": "cross", "depends_on": ["X01", "H05", "H12"]},
+
+    {"id": "HB1", "title": "[HELD] move BitLocker recovery key into the time-lock blob (data-loss risk)", "type": "human", "phase": "B", "hold": true, "target": "windows", "depends_on": ["H90"]},
+    {"id": "HB2", "title": "[HELD] set time-locked UEFI password + USB-boot off + locked boot order (BRICK risk on laptops)", "type": "human", "phase": "B", "hold": true, "target": "windows", "depends_on": ["H90"]},
+    {"id": "HB3", "title": "[HELD] time-lock the Android FRP credential (OEM-dependent; lockout risk)", "type": "human", "phase": "B", "hold": true, "target": "android", "depends_on": ["H90"]}
+  ]
+}

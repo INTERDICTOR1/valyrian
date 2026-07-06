@@ -1,0 +1,15 @@
+{
+  "python_version": "3.12.10",
+  "python_tag": "312",
+  "cryptography_version": "48.0.1",
+  "certifi_version": "2025.4.26",
+  "cffi_version": "2.0.0",
+  "pycparser_version": "3.0",
+  "platform": "win_amd64",
+  "wheels": [
+    "certifi-2025.4.26-py3-none-any.whl",
+    "cffi-2.0.0-cp312-cp312-win_amd64.whl",
+    "cryptography-48.0.1-cp311-abi3-win_amd64.whl",
+    "pycparser-3.0-py3-none-any.whl"
+  ]
+}

@@ -1,0 +1,8 @@
+# approved_apps.txt — executables explicitly ALLOWED by the W04 AppLocker policy
+# beyond the default system/program-files allow rules. Put the ONE browser you
+# keep here; everything in Downloads/Temp/LocalAppData is denied so you can't just
+# download a fresh portable browser to escape the policy.
+# Format: <Name>|<AppLocker path>  ('#' comments, blanks ignored)
+
+Google Chrome|%PROGRAMFILES%\Google\Chrome\Application\chrome.exe
+Microsoft Edge|%PROGRAMFILES%\Microsoft\Edge\Application\msedge.exe

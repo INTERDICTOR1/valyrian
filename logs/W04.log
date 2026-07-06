@@ -1,0 +1,9 @@
+unit=W04 title="AppLocker policy (allow approved browser + system; deny exec from Downloads/%TEMP%/%LOCALAPPDATA%)"
+2026-06-12T01:02:00Z action=start agent=opus-4.8
+2026-06-12T01:02:01Z impl artifacts=windows/gen/applocker_gen.py
+2026-06-12T01:02:02Z impl apply_script=windows/gen/apply_policy.ps1 undo=undo/W04.ps1
+2026-06-12T01:02:03Z note default EnforcementMode=AuditOnly (dry-run until seal); seal regenerates Enabled; rule GUIDs uuid5-stable (idempotent)
+2026-06-12T01:02:04Z gate cmd="python windows/gen/test_applocker.py"
+2026-06-12T01:02:05Z gate result=PASS checks="well-formed Exe RuleCollection; AuditOnly pre-seal/Enabled at seal; Downloads+LocalAppData+Temp denied; system+approved browser allowed; GUIDs unique+deterministic"
+2026-06-12T01:02:06Z artifact emitted=scratch/applocker.audit.xml,scratch/applocker.enforce.xml
+2026-06-12T01:02:07Z status=verified scope="generator deliverable fully verified; live Set-AppLockerPolicy is human unit H11"

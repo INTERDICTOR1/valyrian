@@ -1,0 +1,7 @@
+unit=AD02 title="local VpnService DNS sinkhole (blocked -> NXDOMAIN/0.0.0.0, pass-through otherwise; covers all apps)"
+2026-06-12T01:07:00Z action=start agent=opus-4.8 deps=AD01(done)
+2026-06-12T01:07:01Z impl logic=android/dns_sinkhole.py (canonical contract) kotlin=SinkholeVpnService.kt,BootReceiver.kt
+2026-06-12T01:07:02Z design parse QNAME; block if name==domain or subdomain -> synth NXDOMAIN(RCODE=3); else pass-through. Same config/blocklist.txt as every layer. Always-on+lockdown => fail-closed.
+2026-06-12T01:07:03Z gate_offline cmd="python android/test_dns_sinkhole.py" result=PASS checks="QNAME parse; blocked domain+subdomains->NXDOMAIN; allowed pass + no over-block (notyoutube.com); NXDOMAIN well-formed (QR=1,RCODE=3,ANCOUNT=0,txid echoed); uses shared blocklist"
+2026-06-12T01:07:04Z status=done reason="packet/decision logic verified in scratch (Kotlin mirrors it); the VpnService tunnel needs a device/emulator to run"
+2026-06-12T01:07:05Z gate_live HANDOFF see ledger awaiting-human (run on phone; load blocked domain -> NXDOMAIN across all apps)

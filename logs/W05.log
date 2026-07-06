@@ -1,0 +1,9 @@
+unit=W05 title="hosts sinkhole generator + ACL/read-only (weak extra layer)"
+2026-06-12T01:00:00Z action=start agent=opus-4.8 env="python3.12, no MSVC/adb"
+2026-06-12T01:00:01Z impl artifacts=windows/gen/hosts_gen.py,windows/gen/binderconfig.py
+2026-06-12T01:00:02Z impl apply_script=windows/gen/apply_hosts.ps1 undo=undo/W05.ps1
+2026-06-12T01:00:03Z note generator is pure data; reads config/blocklist.txt + config/doh_endpoints.txt
+2026-06-12T01:00:04Z gate cmd="python windows/gen/test_hosts.py"
+2026-06-12T01:00:05Z gate result=PASS checks="every domain+subdomains->0.0.0.0/::; DoH hostnames sinkholed; idempotent merge; unmanaged lines preserved; no dup entries"
+2026-06-12T01:00:06Z artifact emitted=scratch/hosts.binder sha256_16=2f373f86746d7160
+2026-06-12T01:00:07Z status=verified scope="generator deliverable fully verified in scratch; live apply is human unit H11 via apply_hosts.ps1"

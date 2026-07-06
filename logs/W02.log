@@ -1,0 +1,10 @@
+unit=W02 title="user-mode WFP filter module (PERSISTENT + BOOT_TIME; block 53/853/foreign-DoH IPs + by app id)"
+2026-06-12T01:03:00Z action=start agent=opus-4.8
+2026-06-12T01:03:01Z impl spec=windows/gen/wfp_spec.py (data half) cpp=windows/wfp/wfp_filters.cpp,wfp_filters.h,wfp_main.cpp (apply half)
+2026-06-12T01:03:02Z impl undo=undo/W02.ps1
+2026-06-12T01:03:03Z design user-mode WFP only (fwpmu: FwpmEngineOpen0/FwpmSubLayerAdd0/FwpmFilterAdd0); NO kernel driver (AGENTS hard rule)
+2026-06-12T01:03:04Z design fixed sublayer+filter GUIDs (uuid5); delete-by-key then add => idempotent; flags PERSISTENT|BOOT_TIME
+2026-06-12T01:03:05Z gate_offline cmd="python windows/gen/test_wfp_spec.py" result=PASS checks="block :53 udp+tcp; approved-resolver :53 permit outranks block; block :853; block DoH IPs:443; per-app block; unique GUIDs; flags; deterministic; flat==json"
+2026-06-12T01:03:06Z artifact emitted=scratch/wfp_spec.json,scratch/wfp_spec.txt sha256_16(flat)=0458ff5898fffaf3
+2026-06-12T01:03:07Z status=done reason="spec/data half verified in scratch; the C++ applier needs MSVC compile + admin to add filters to a live engine"
+2026-06-12T01:03:08Z gate_live HANDOFF see ledger awaiting-human (compile + apply + verify on a TEST VM)

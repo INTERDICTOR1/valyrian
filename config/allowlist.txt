@@ -1,0 +1,2 @@
+# one domain per line; blank lines and #-comments ignored.
+# managed by tools/build_blocklist.py

@@ -1,0 +1,4 @@
+# Browser executables blocked from :443 to DoH anycast (W07 app_id filters).
+%ProgramFiles%\Google\Chrome\Application\chrome.exe
+%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe
+%ProgramFiles%\Mozilla Firefox\firefox.exe

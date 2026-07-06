@@ -1,0 +1,6 @@
+unit=TL02 title="calibrate t on the override machine (sq/s -> t for target hours)" type=human target=windows
+2026-06-12T00:30:00Z action=resume agent=opus-4.8 deps=TL01(verified)
+2026-06-12T00:30:01Z note FIRST non-verified unit in manifest order; type=human + needs the LIVE override Windows machine -> per protocol step 5, print command + halt
+2026-06-12T00:30:02Z note must run on the EXACT CPU that will perform the override; calibration is hardware-specific (faster CPU shrinks wall-clock)
+2026-06-12T00:30:03Z dep cryptography import not required for calibrate() itself (pure squaring loop), but timelock.setup() at H10 needs `cryptography`
+2026-06-12T00:30:04Z status=awaiting-human command=see ledger TL02 awaiting-human event

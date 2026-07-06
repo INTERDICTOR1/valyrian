@@ -1,0 +1,9 @@
+unit=W03 title="HKLM policy generator (URLBlocklist, DoH=secure, BuiltInDnsClientEnabled=0, Incognito off; Chrome+Edge)"
+2026-06-12T01:01:00Z action=start agent=opus-4.8
+2026-06-12T01:01:01Z impl artifacts=windows/gen/policy_gen.py
+2026-06-12T01:01:02Z impl apply_script=windows/gen/apply_policy.ps1 undo=undo/W03.ps1
+2026-06-12T01:01:03Z note emits .reg for Chrome+Edge; URLBlocklist numbered 1..n; SET-to-target (idempotent reg import)
+2026-06-12T01:01:04Z gate cmd="python windows/gen/test_policy.py"
+2026-06-12T01:01:05Z gate result=PASS checks="Chrome+Edge keys; contiguous URLBlocklist for both; DoH=secure/BuiltInDns=0/Incognito disabled; deterministic; .reg well-formed"
+2026-06-12T01:01:06Z artifact emitted=scratch/browser_policy.reg sha256_16=c45015b35e00ab2a
+2026-06-12T01:01:07Z status=verified scope="generator deliverable fully verified; live import is human unit H11 via apply_policy.ps1"

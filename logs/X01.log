@@ -1,0 +1,9 @@
+unit=X01 title="acceptance-suite harness (one test per Phase-2 vector, emits pass/fail+hash to ledger)"
+2026-06-12T01:09:00Z action=start agent=opus-4.8 deps=W06(done),AD03(done)
+2026-06-12T01:09:01Z impl harness=accept/acceptance.py selftest=accept/test_acceptance.py
+2026-06-12T01:09:02Z design vectors tagged offline|live; offline cross-check every layer vs config/blocklist.txt; live vectors print exact device command + status pending-live (never faked); each Result carries sha256 evidence hash
+2026-06-12T01:09:03Z gate cmd="python accept/test_acceptance.py" result=PASS checks="ACC_W+ACC_A present; all offline vectors green; live vectors pending-live w/ handoff cmd; evidence hashes present"
+2026-06-12T01:09:04Z run cmd="python accept/acceptance.py --emit scratch/acceptance_results.json" offline=8/8 PASS live=4 pending
+2026-06-12T01:09:05Z offline_results ACC_W:{hosts,policy,wfp,applocker,warden-dryrun}=PASS ACC_A:{sinkhole-all,provision-debug-last,dpc-restrictions}=PASS
+2026-06-12T01:09:06Z status=done reason="harness built; offline cross-layer suite green. FULL verified requires deps W06+AD03 verified on live HW and the 4 live vectors at H90 (one-way seal)."
+2026-06-12T01:09:07Z gate_live HANDOFF see ledger awaiting-human (re-run with --live on sealed laptop + provisioned phone)

@@ -1,0 +1,7 @@
+unit=AD03 title="provisioning + policy-apply script (dpm set-device-owner; DISALLOW_DEBUGGING_FEATURES scheduled LAST)"
+2026-06-12T01:08:00Z action=start agent=opus-4.8 deps=AD02(done)
+2026-06-12T01:08:01Z impl script=android/provision.sh receiver=ProvisionReceiver.kt (APPLY_EARLY / APPLY_DEBUG_LOCKDOWN) manifest updated
+2026-06-12T01:08:02Z design order: set-device-owner -> push blocklist -> APPLY_EARLY -> start VPN -> human SEAL confirm -> APPLY_DEBUG_LOCKDOWN (LAST, closes ADB)
+2026-06-12T01:08:03Z gate_offline cmd="python android/test_provision.py" result=PASS checks="set-device-owner before policy; APPLY_EARLY before lockdown; debugging lockdown is final step; human gate before lockdown; references shared blocklist"
+2026-06-12T01:08:04Z status=done reason="ordering invariant verified statically; running the sequence needs adb + a factory-reset device (H01-H05)"
+2026-06-12T01:08:05Z gate_live HANDOFF see ledger awaiting-human (H01 reset -> H05 debugging lockdown)

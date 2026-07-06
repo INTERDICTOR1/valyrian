@@ -1,0 +1,8 @@
+unit=W06 title="heal loop + watchdog pairing (timer + WFP change-event re-apply of W02/W03; two mutually-respawning SYSTEM procs)"
+2026-06-12T01:05:00Z action=start agent=opus-4.8 deps=W01(logic verified),W02(spec verified),W03(verified)
+2026-06-12T01:05:01Z impl logic=windows/warden/heal_logic.py guardian=windows/warden/guardian.cpp warden-respawn-hook added to warden.cpp
+2026-06-12T01:05:02Z impl install=windows/warden/install_guardian.ps1 undo=undo/W06.ps1
+2026-06-12T01:05:03Z design heal: intact->ok; drift+enforce->reapply; drift+observe->observe-log; exp backoff capped (anti-thrash). watchdog: peer dead->respawn-peer. warden<->guardian mutual respawn.
+2026-06-12T01:05:04Z gate_offline cmd="python windows/warden/test_heal_logic.py" result=PASS checks="ok/observe-log/reapply matrix; decide_heal covers all layers; backoff grows+caps; watchdog respawns dead peer only"
+2026-06-12T01:05:05Z status=done reason="control logic verified in scratch; the two SYSTEM procs need MSVC compile + install to demonstrate mutual respawn"
+2026-06-12T01:05:06Z gate_live HANDOFF see ledger awaiting-human (compile guardian + install_guardian.ps1 + kill-one-confirm-respawn)
