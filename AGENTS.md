@@ -9,6 +9,11 @@ on their own hardware — the same category as a parental-control or MDM agent. 
 You WILL hit context-limit cutoffs mid-build. This file plus the ledger make that a
 non-event: a brand-new agent with zero memory resumes correctly by reading two files.
 
+> New here, or on a tool other than Cursor (Claude Code, Codex, Antigravity)? Read
+> `AGENT_GUIDE.md` first — it maps which entry file your tool loads, sets up the
+> per-platform toolchain this protocol assumes, and points back here. This file
+> (`AGENTS.md`) remains the authoritative protocol; the ledger remains the truth.
+
 ## The two source-of-truth files
 - `orchestration/manifest.json` — immutable. *What* to build, in *what order* (deps).
 - `orchestration/state.json` — append-only ledger. *What is done.* Current status of a
@@ -44,7 +49,16 @@ non-event: a brand-new agent with zero memory resumes correctly by reading two f
 - Android DPC + VpnService: Kotlin, standard Android SDK, min API per the target phone.
 
 ## Status
-- `TL01` is `verified`. The next actionable units are the independent Windows build
-  units (`W01`–`W05`) and Android build units (`AD01`), which have no deps and can be
-  done in parallel by subagents. `TL02` is a human calibration gate on the target
-  Windows machine. Start with whichever you have a clean test VM for.
+Always re-derive status by folding the ledger; this note is a convenience snapshot and
+can drift.
+- `verified` (live gates passed): `TL01`, `W01`, `W02`, `W03`, `W04`, `W05`, `W06`.
+- `awaiting-human` (offline gate PASS; live/human gate pending): `TL02` (CPU-specific
+  calibration), `AD01`/`AD02`/`AD03` (need a factory-reset device), `X01` (4 live
+  vectors pending).
+- **`W07` is the next actionable agent unit**: its artifacts exist on disk
+  (`scripts/warden_w07_tick.py`, `docs/units/W07-dns-portability.md`, `undo/W07.ps1`)
+  but it has **no ledger events**, so a strict fold marks it `pending`. Reconcile it —
+  run its gate and append proper `in-progress`/`done`/`verified` events (or `failed`
+  and stop).
+- Remaining human deployment chain: `H01`–`H05` (Android), `H10`–`H12` (Windows),
+  `H90` (SEAL). Phase B (`HB1`/`HB2`/`HB3`) stays `hold:true` — never start.
